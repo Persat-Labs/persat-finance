@@ -1,0 +1,752 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prince Michael | Portfolio</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@700;900&amp;family=Inter:wght@400;700&amp;family=VT323&amp;display=swap">
+<style>
+* { border-radius: 0 !important; box-sizing: border-box; }
+html, body { overflow: hidden; height: 100vh; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; cursor: default; }
+.win98-raised {
+background: rgb(192,192,192);
+box-shadow:
+inset -1px -1px 0 0 rgb(10,10,10),
+inset  1px  1px 0 0 rgb(255,255,255),
+inset -2px -2px 0 0 rgb(128,128,128),
+inset  2px  2px 0 0 rgb(222,222,222);
+transition: none;
+}
+.win98-raised:active {
+box-shadow:
+inset  1px  1px 0 0 rgb(10,10,10),
+inset -1px -1px 0 0 rgb(255,255,255),
+inset  2px  2px 0 0 rgb(128,128,128),
+inset -2px -2px 0 0 rgb(222,222,222);
+}
+.win98-sunken {
+background: rgb(192,192,192);
+box-shadow:
+inset -1px -1px 0 0 rgb(222,222,222),
+inset  1px  1px 0 0 rgb(128,128,128);
+}
+.icon-label {
+font-family: 'Handjet', sans-serif;
+font-weight: 700;
+font-size: 13px;
+line-height: 1;
+color: #ffffff;
+text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+text-align: center;
+}
+.pixel-text {
+font-family: 'Handjet', sans-serif;
+font-weight: 700;
+color: #000;
+line-height: 1;
+}
+.wallpaper {
+background-image: url('https://framerusercontent.com/images/zs919a76VN2FpkglNseVvMWSEJ4.jpg');
+background-size: cover;
+background-position: center;
+}
+/* CRT overlays */
+.crt-jitter, .crt-scanlines, .crt-roll {
+position: fixed;
+pointer-events: none;
+}
+.crt-jitter {
+inset: 0;
+z-index: 2147483646;
+animation: crtJitter 6s ease 0s infinite;
+will-change: transform;
+}
+.crt-scanlines {
+inset: 0;
+z-index: 2147483647;
+opacity: 0.35;
+mix-blend-mode: multiply;
+}
+.crt-scanlines::before {
+content: "";
+position: absolute;
+inset: 0;
+background: repeating-linear-gradient(
+rgba(0,0,0,0) 0px,
+rgba(0,0,0,0) 2px,
+rgba(0,0,0,0.25) 3px
+) 0 0 / 100% 3px;
+animation:
+crtLinesStep 0.14s steps(2) 0s infinite,
+crtLinesShimmer 0.22s steps(3) 0s infinite;
+}
+.crt-scanlines::after {
+content: "";
+position: absolute;
+inset: -20%;
+background: rgba(255,255,255,0.03);
+animation: crtFlicker 0.12s ease 0s infinite;
+mix-blend-mode: overlay;
+}
+.crt-roll {
+left: 0; right: 0;
+height: 1vh;
+bottom: -6vh;
+z-index: 2147483647;
+opacity: 0;
+background: linear-gradient(to top,
+rgba(0,0,0,0) 0%,
+rgba(0,0,0,0.14) 45%,
+rgba(0,0,0,0) 100%);
+mix-blend-mode: multiply;
+animation: crtRollUp 12s linear 0s infinite;
+will-change: transform, opacity;
+}
+@keyframes crtJitter {
+0%,100% { transform: translateX(0); }
+20% { transform: translateX(0.5px); }
+40% { transform: translateX(-0.5px); }
+60% { transform: translateX(0.3px); }
+80% { transform: translateX(-0.3px); }
+}
+@keyframes crtLinesStep {
+0%   { background-position: 0 0; }
+100% { background-position: 0 3px; }
+}
+@keyframes crtLinesShimmer {
+0%   { opacity: 0.95; }
+50%  { opacity: 1; }
+100% { opacity: 0.92; }
+}
+@keyframes crtFlicker {
+0%   { opacity: 0.02; }
+50%  { opacity: 0.06; }
+100% { opacity: 0.02; }
+}
+@keyframes crtRollUp {
+0%   { transform: translateY(0);      opacity: 0;   }
+6%   {                                 opacity: 0.3; }
+26%  { transform: translateY(-140vh); opacity: 0.3; }
+32%  {                                 opacity: 0;   }
+100% { transform: translateY(0);      opacity: 0;   }
+}
+.desktop-icon {
+user-select: none;
+-webkit-user-drag: none;
+}
+.desktop-icon img { -webkit-user-drag: none; pointer-events: none; }
+@media (max-width: 767px) {
+html, body { overflow-y: auto; overflow-x: hidden; height: auto; min-height: 100vh; }
+.desktop-only-icons { display: none !important; }
+.cat-sprite, .robot-sprite { display: none !important; }
+.crt-jitter, .crt-scanlines, .crt-roll { display: none !important; }
+}
+</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<style id="retro98-addon-styles">
+@keyframes blinkCaret{0%,100%{opacity:1}50%{opacity:0}}.blink-caret{display:inline-block;animation:blinkCaret 1s steps(2) infinite}.bios-screen{position:fixed;inset:0;background:#000;z-index:100;font-family:'VT323',monospace;color:#808080;font-size:32px;line-height:1;overflow:auto}.bios-row{display:flex}.bios-label{width:332px;display:inline-block}.bios-key{color:#FFFF00;font-weight:bold}.login-screen{position:fixed;inset:0;z-index:100}.login-wallpaper{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.login-card{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center}.pwd-field{width:200px;height:48px;background:#FFFFFF;box-shadow:inset -1px -1px 0 0 #0A0A0A,inset 1px 1px 0 0 #FFFFFF,inset -2px -2px 0 0 #808080,inset 2px 2px 0 0 #DEDEDE;display:flex;align-items:center;padding:0 12px;font-family:'Handjet',sans-serif;font-weight:700;font-size:17px;color:#000;letter-spacing:4px}.confirm-btn{width:76px;height:48px;background:#C0C0C0;box-shadow:inset -1px -1px 0 0 #0A0A0A,inset 1px 1px 0 0 #FFFFFF,inset -2px -2px 0 0 #808080,inset 2px 2px 0 0 #DEDEDE;font-family:'Handjet',sans-serif;font-weight:700;font-size:17px;color:#000;cursor:pointer;border:0}.confirm-btn:active{box-shadow:inset 1px 1px 0 0 #0A0A0A,inset -1px -1px 0 0 #FFFFFF,inset 2px 2px 0 0 #808080,inset -2px -2px 0 0 #DEDEDE}.crt-flash{position:fixed;inset:0;background:#fff;z-index:200;pointer-events:none;opacity:0;transition:opacity .18s ease,transform .25s ease;transform-origin:center}.crt-flash.flashing{opacity:1}.crt-flash.squish{opacity:1;transform:scaleY(.02)}.rip-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:150;pointer-events:none}.rip-box{font-family:'VT323',monospace;font-size:48px;color:#FFFF00;border:1px solid #FFFFFF;padding:16px 32px}.home-window{position:absolute;left:50%;transform:translateX(-50%);top:60px;width:1200px;height:1081px;background:#C0C0C0;box-shadow:inset -1px -1px 0 0 #0A0A0A,inset 1px 1px 0 0 #DEDEDE,inset -2px -2px 0 0 #808080,inset 2px 2px 0 0 #FFFFFF;z-index:20;display:flex;flex-direction:column;animation:winOpen .28s ease-out}@keyframes winOpen{from{transform:translateX(-50%) scale(.85) translateY(30px);opacity:0}to{transform:translateX(-50%) scale(1) translateY(0);opacity:1}}.title-bar{height:24px;margin:3px 3px 0 3px;background:linear-gradient(90deg,#000080 0%,#1084D0 100%);display:flex;align-items:center;gap:4px;padding:0 4px}.title-bar-title{font-family:'Handjet',sans-serif;font-weight:700;font-size:13px;color:#fff}.win-close{width:16px;height:16px;background:#C0C0C0;box-shadow:inset -1px -1px 0 0 #0A0A0A,inset 1px 1px 0 0 #FFFFFF,inset -2px -2px 0 0 #808080,inset 2px 2px 0 0 #DEDEDE;display:flex;align-items:center;justify-content:center}.menu-bar{height:24px;background:#C0C0C0;display:flex;align-items:center;gap:16px;padding-left:8px;font-family:'Handjet',sans-serif;font-weight:700;font-size:13px;color:#000}.menu-bar .ml::first-letter{text-decoration:underline}.win-scroll{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;-webkit-overflow-scrolling:touch}.win-scroll::-webkit-scrollbar{width:16px}.win-scroll::-webkit-scrollbar-track{background:#DEDEDE}.win-scroll::-webkit-scrollbar-thumb{background:#C0C0C0;box-shadow:inset 1px 1px 0 0 #DFDFDF,inset -1px -1px 0 0 #808080}.status-bar{height:20px;background:#C0C0C0;box-shadow:inset -1px -1px 0 0 #DEDEDE,inset 1px 1px 0 0 #808080;display:flex;align-items:center;padding:2px}.status-panel{width:150px;height:100%;box-shadow:inset -1px -1px 0 0 #DEDEDE,inset 1px 1px 0 0 #808080;display:flex;align-items:center;padding-left:8px;font-family:'Handjet',sans-serif;font-weight:700;font-size:13px;color:#000}.scroll-content{position:relative;min-height:100%}.cloud-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}.scroll-inner{position:relative;z-index:1;max-width:1098px;margin:0 auto;padding:130px 40px 80px}.tab-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.tab-btn{padding:6px 8px;background:linear-gradient(180deg,#FAFAFA 0%,#AAAAAA 100%);border-radius:4px;border:1px solid #000;font-family:Georgia,serif;font-size:17px;color:#000;text-decoration:none;display:inline-block}.tab-btn:hover{background:linear-gradient(0deg,#FAFAFA 0%,#AAAAAA 100%)}.body-text{font-family:Georgia,serif;font-size:17px;color:#000;line-height:1.45}.h-inter{font-family:'Inter',sans-serif;font-weight:700;font-size:24px;line-height:28.8px;color:#000}.see-btn{display:inline-block;padding:6px 12px;background:#C0C0C0;box-shadow:inset -1px -1px 0 0 #0A0A0A,inset 1px 1px 0 0 #FFFFFF,inset -2px -2px 0 0 #808080,inset 2px 2px 0 0 #DEDEDE;font-family:Georgia,serif;font-size:17px;color:#000;text-decoration:none}.see-btn:active,.project-card:hover .see-btn{box-shadow:inset 1px 1px 0 0 #0A0A0A,inset -1px -1px 0 0 #FFFFFF,inset 2px 2px 0 0 #808080,inset -2px -2px 0 0 #DEDEDE}.project-card img{transition:transform .25s ease}.project-card:hover img{transform:scale(1.03)}.tool-tile{background:#C0C0C0;box-shadow:inset -1px -1px 0 0 #0A0A0A,inset 1px 1px 0 0 #FFFFFF,inset -2px -2px 0 0 #808080,inset 2px 2px 0 0 #DEDEDE;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px}.faq-row{width:650px;background:rgba(255,255,255,0.5);padding:16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:Georgia,serif;font-size:17px;color:#000}.faq-toggle{font-family:'Handjet',sans-serif;font-weight:700;font-size:17px;transition:transform .2s ease}.faq-row.open .faq-toggle{transform:rotate(90deg)}.faq-answer{width:650px;background:rgba(255,255,255,0.4);overflow:hidden;max-height:0;transition:max-height .22s ease;font-family:Georgia,serif;font-size:15px;color:#333}.faq-row.open + .faq-answer{max-height:400px;padding:12px 16px}@media (max-width:1280px){.home-window{transform:translateX(-50%) scale(.7);transform-origin:top center}}@media (max-width:767px){.bios-screen{font-size:14px;padding:12px}.bios-label{width:140px;font-size:13px}.bios-row{font-size:13px;flex-wrap:wrap}.bios-screen img[style*='width:39px']{width:24px !important;height:34px !important}.bios-screen img[style*='width:330px']{position:static !important;width:120px !important;height:auto !important;margin-top:8px}.bios-screen > div[style*='top:32px'][style*='left:32px']{position:static !important;padding:8px}.bios-screen #bios-lines{position:static !important;padding:16px 8px}.bios-screen > div[style*='bottom:56px']{position:static !important;padding:16px 8px;font-size:13px}.rip-box{font-size:28px;padding:12px 20px}.login-card{width:90%}.pwd-field{width:60%;font-size:14px;height:42px}.confirm-btn{height:42px;font-size:14px}.home-window{position:fixed !important;left:0 !important;right:0 !important;top:0 !important;bottom:54px !important;width:100% !important;height:auto !important;max-height:calc(100vh - 54px) !important;transform:none !important;animation:none}@keyframes winOpen{from{opacity:0}to{opacity:1}}.title-bar{height:28px}.title-bar-title{font-size:12px}.menu-bar{flex-wrap:wrap;height:auto;min-height:24px;gap:10px;font-size:12px;padding:2px 8px}.scroll-inner{padding:60px 16px 40px;max-width:100%}.cloud-bg{height:100%}div[style*='margin-top:44px'] > img[style*='width:1098px']{width:100% !important;height:auto !important}div[style*='right:16px'][style*='bottom:12px']{position:static !important;text-align:left !important;padding:8px;font-size:13px}div[style*='right:16px'][style*='bottom:12px'] .body-text,div[style*='right:16px'][style*='bottom:12px'] > div{font-size:13px}.scroll-inner > div[style*='display:flex'][style*='gap:24px']{flex-direction:column !important;gap:16px !important}.scroll-inner > div[style*='display:flex'][style*='gap:24px'] > div[style*='width:200px']{width:100% !important}.scroll-inner > div[style*='display:flex'][style*='gap:24px'] > div[style*='width:650px']{width:100% !important}.scroll-inner > div[style*='display:flex'][style*='gap:24px'] > div[style*='width:200px'] img{width:120px !important;height:120px !important}.h-inter{font-size:20px;line-height:1.2}.body-text{font-size:15px}.project-card{width:100% !important}.project-card img{width:100% !important;height:auto !important;aspect-ratio:650/488;object-fit:cover}.project-card > div[style*='display:flex']{flex-wrap:wrap;gap:8px;height:auto !important}#services > div[style*='width:650px']{width:100% !important}#tools > div[style*='grid-template-columns:repeat(4,152px)']{grid-template-columns:repeat(2,1fr) !important;gap:12px !important}.faq-row,.faq-answer{width:100% !important;font-size:15px}.faq-row.open + .faq-answer{max-height:500px}.tab-btn{font-size:14px;padding:6px 10px}.status-panel{font-size:11px;width:auto;min-width:100px;padding:0 8px}.see-btn{font-size:14px;padding:6px 10px}#music-player,#linkedin-popup{left:8px !important;right:8px !important;top:60px !important;width:auto !important;max-width:calc(100vw - 16px) !important}}@media (max-width:767px){.taskbar-mobile{flex-wrap:wrap;height:auto !important;min-height:54px;padding:4px !important}.taskbar-mobile nav a span{display:none}.taskbar-mobile nav a{padding:0 10px !important;height:40px !important}.taskbar-mobile > div:last-child{gap:4px !important}.taskbar-mobile .win98-sunken{height:40px !important;padding:0 8px !important}.taskbar-mobile .win98-sunken p{font-size:13px !important}.taskbar-mobile a.win98-raised[style*='width:48px']{width:40px !important;height:40px !important}}
+</style><!-- aura-ga4-start -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2M6V79H761"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2M6V79H761');
+</script>
+<!-- aura-ga4-end -->
+</head>
+  <body class="wallpaper relative w-screen h-screen overflow-hidden" style="background-image: url(&quot;https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/36f62ccf-95f7-452d-9fab-8de842236a62_1600w.png&quot;);">
+    <div class="bios-screen" style="display: none; cursor: pointer;" id="bios-screen" onclick="if(window.innerWidth <= 767){var l=document.getElementById('login-screen');this.style.display='none';if(l)l.style.display='block';}">
+      <div style="position:absolute;top:32px;left:32px;display:flex;gap:8px;align-items:flex-start" class="">
+        <img src="https://framerusercontent.com/images/nwacZBTCKpHmPT4XBdEjLC9tc.png" style="width:39px;height:55px;image-rendering:pixelated" alt="">
+        <div class="">
+          <div class="">Welcome to Prince Michael's portfolio</div>
+          <div class="">For the full experience, use the desktop version</div>
+        </div>
+      </div>
+      <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/a1957051-6958-496a-9000-b2444e8deb8d_1600w.png" style="position:absolute;top:32px;right:32px;width:330px;height:186px;image-rendering:pixelated" alt="" class="object-cover">
+      <div id="bios-lines" style="position:absolute;top:196px;left:32px" class="">
+        <div class="bios-row" data-line="1">
+          <span class="bios-label">File</span>
+          <span class="bios-val">:Prince Portfolio</span>
+        </div>
+        <div class="bios-row" data-line="2">
+          <span class="bios-label">Role</span>
+          <span class="bios-val">:Product &amp; Research Lead | AI Product Engineer</span>
+        </div>
+        <div style="height:32px" class=""></div>
+        <div class="bios-row" data-line="3">
+          <span class="bios-label">Focus</span>
+          <span class="bios-val">:AI Products</span>
+        </div>
+        <div class="bios-row" data-line="4">
+          <span class="bios-label">Current Work</span>
+          <span class="bios-val">:Unmute • Persat Labs • The BeaconSmith</span>
+        </div>
+        <div class="bios-row" data-line="5">
+          <span class="bios-label">Location</span>
+          <span class="bios-val">:Enugu, Nigeria</span>
+        </div>
+        <div class="bios-row" data-line="6">
+          <span class="bios-label">Mission</span>
+          <span class="bios-val">:Build technology that improves lives</span>
+        </div>
+      </div>
+      <div style="position:absolute;left:32px;bottom:56px">
+        <div>
+          Press
+          <span class="bios-key">F</span>
+          to pay respects
+        </div>
+        <div>
+          Press
+          <span class="bios-key">Enter</span>
+          to load the website
+        </div>
+      </div>
+    </div>
+    <div id="login-screen" class="login-screen" style="display: none;">
+      <img class="login-wallpaper" src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/86b1bb7c-c4f8-4c10-a60e-85aa69b0a783_1600w.jpg" alt="">
+      <div class="login-card">
+        <img src="https://framerusercontent.com/images/fJDvIDyRVMU083oWzVbIgBwp0nY.jpg" style="width:120px;height:120px;image-rendering:pixelated" alt="" class="">
+        <div style="height:12px"></div>
+        <div style="font-family:'Handjet',sans-serif;font-weight:700;font-size:17px;color:#fff" class="">
+          Enter Password
+        </div>
+        <div style="height:8px"></div>
+        <div style="display:flex;gap:8px" class="">
+          <div class="pwd-field">
+            ••••••
+            <span class="blink-caret" style="width:1px;height:18px;background:#000;display:inline-block;margin-left:2px"></span>
+          </div>
+          <button class="confirm-btn" id="confirm-btn">Confirm</button>
+        </div>
+      </div>
+    </div>
+    <div id="crt-flash" class="crt-flash"></div>
+    <div id="rip-overlay" class="rip-overlay" style="display: none;">
+      <div class="rip-box">R.I.P.</div>
+    </div>
+
+    <!-- Desktop icon column (top-left) -->
+    <div class="desktop-only-icons absolute z-10 flex flex-col" style="top: 44px; left: 32px; gap: 28px;">
+      <a href="#" class="desktop-icon flex flex-col items-center gap-1.5" style="width:80px;" onclick="event.preventDefault();document.getElementById('home-window').style.display='flex';">
+        <img src="https://framerusercontent.com/images/uLE52N3JZ7WafwPB01oWNu4QRk.png" alt="" style="width:48px;height:48px;image-rendering:pixelated;">
+        <p class="icon-label">PrinceOS</p>
+      </a>
+      <a href="https://drive.google.com/file/d/1PCSRGiR0kTRsTbOJoryTBlxtWF0uJlNC/view?usp=drive_link" target="_blank" rel="noreferrer noopener" class="desktop-icon flex flex-col items-center gap-1.5" style="width:80px">
+        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/f3120121-b8a1-4feb-a224-94f561f38e6d_800w.png" alt="" style="width:48px;height:48px;image-rendering:pixelated;background:#000;object-fit:contain;">
+        <p class="icon-label">Resume</p>
+      </a>
+      <a href="https://drive.google.com/file/d/11JJnikaFcaiwdluorIWuZxD0xWlsuVly/view?usp=drive_link" target="_blank" rel="noreferrer noopener" class="desktop-icon flex flex-col items-center gap-1.5" style="width:80px">
+        <img src="https://framerusercontent.com/images/1FUFhteVvS3VQzzy9c3jFqLLWgI.png" alt="" style="width:48px;height:48px;image-rendering:pixelated;" class="">
+        <p class="icon-label">Research</p>
+      </a>
+      <a href="#" class="desktop-icon flex flex-col items-center gap-1.5" style="width:80px" onclick="event.preventDefault();document.getElementById('music-player').style.display='flex';" id="music-icon">
+        <img src="https://framerusercontent.com/images/C2rNcoyAF0EcMLLTKXoNk7Ooaf4.png" alt="" style="width:48px;height:48px;image-rendering:pixelated;">
+        <p class="icon-label">Now Playing</p>
+      </a>
+      <a href="#" class="desktop-icon flex flex-col items-center gap-1.5" style="width:80px" onclick="event.preventDefault();document.getElementById('linkedin-popup').style.display='flex';" id="linkedin-icon">
+        <img src="https://img.icons8.com/?size=100&id=60ZV_wYC0BM2&format=png&color=000000" alt="" style="width:48px;height:48px;image-rendering:pixelated;">
+        <p class="icon-label">LinkedIn</p>
+      </a>
+    </div>
+
+    <!-- Recycle Bin (bottom-right) -->
+    <a href="#" class="desktop-only-icons desktop-icon absolute z-10 flex flex-col items-center gap-1.5" style="right:32px; bottom:108px; width:80px;">
+      <img src="https://framerusercontent.com/images/aUiO9TgRYS71ppQpJSwLrc9Z9M.png" alt="" style="width:48px;height:48px;image-rendering:pixelated;">
+      <p class="icon-label">Archive</p>
+    </a>
+
+    <!-- Taskbar -->
+    <div class="fixed flex right-0 bottom-0 left-0 items-center justify-between taskbar-mobile" style="height:54px; padding:0 3px; background:#C0C0C0; box-shadow: inset 0 1px 0 0 #FFFFFF, inset 0 2px 0 0 #DEDEDE; z-index:50">
+      <nav class="flex items-center" style="gap:4px;">
+        <a href="#" class="win98-raised flex items-center" style="height:48px; padding:0 12px; gap:8px;">
+          <img src="https://framerusercontent.com/images/97Zc0zw4nM87xhO3n8HHwelPAA.svg" alt="" style="width:24px;height:24px;">
+          <span class="pixel-text" style="font-size:17px; letter-spacing:0.06em;">
+            PrinceOS
+          </span>
+        </a>
+        <a href="#" class="win98-raised flex items-center" style="height:48px; padding:0 12px; gap:8px;" onclick="event.preventDefault();document.getElementById('home-window').style.display='flex';">
+          <img src="https://framerusercontent.com/images/bm5UGJSuwEUFc8TX2JS3qgoDATY.svg" alt="" style="width:24px;height:24px;">
+          <span class="pixel-text" style="font-size:17px; letter-spacing:0.06em;">
+            Projects
+          </span>
+        </a>
+        <a href="#" class="win98-raised flex items-center" style="height:48px; padding:0 12px; gap:8px;">
+          <img src="https://framerusercontent.com/images/xp2oF07fhLlfg8wd7lVZRNly3Q.png" alt="" style="width:24px;height:24px;image-rendering:pixelated;">
+          <span class="pixel-text" style="font-size:17px; letter-spacing:0.06em;">
+            Connect
+          </span>
+        </a>
+      </nav>
+
+      <div class="flex items-center relative" style="gap:4px;">
+        <img class="robot-sprite" src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/99113b00-6c5b-46af-890f-ea5f35ffd150_1600w.png" alt="" style="position:absolute; right:200px; bottom:-8px; width:140px; height:80px; image-rendering:pixelated; pointer-events:none; object-fit:contain;">
+
+        <a href="https://linkedin.com/in/princeonpurpose" target="_blank" rel="noreferrer noopener" class="win98-raised flex items-center justify-center" style="width:48px;height:48px">
+          <img src="https://img.icons8.com/?size=100&id=60ZV_wYC0BM2&format=png&color=000000" alt="LinkedIn" style="width:24px;height:24px;image-rendering:pixelated" class="">
+        </a>
+
+        <div class="flex items-center" style="padding-left:6px;">
+          <img src="https://framerusercontent.com/images/bYu3AxYAokw6bhwssSc4e1riUGI.png" alt="" style="width:24px;height:24px;image-rendering:pixelated;">
+        </div>
+
+        <div class="win98-sunken flex items-center" style="height:49px; padding:0 12px; margin-right:3px;">
+          <p id="clock" class="pixel-text" style="font-size:17px;">4:36 AM</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CRT overlays -->
+    <div class="crt-jitter"></div>
+    <div class="crt-scanlines"></div>
+    <div class="crt-roll"></div>
+
+    <script>
+      function updateClock() {
+        const now = new Date();
+        const t = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+        const el = document.getElementById('clock');
+        if (el) el.textContent = t;
+      }
+      updateClock();
+      setInterval(updateClock, 30000);
+    </script>
+
+    <div id="home-window" class="home-window" style="display: flex;">
+      <div class="title-bar" style="cursor: move; user-select: none;">
+        <img src="https://framerusercontent.com/images/97Zc0zw4nM87xhO3n8HHwelPAA.svg" style="width:12px;height:12px" alt="">
+        <span class="title-bar-title">PrinceOS</span>
+        <div style="flex:1"></div>
+        <a href="#" id="win-close" class="win-close">
+          <svg width="8" height="7" viewBox="0 0 8 7">
+            <path d="M0 0 L8 7 M8 0 L0 7" stroke="#000" stroke-width="1"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="menu-bar">
+        <span class="ml">File</span>
+        <span class="ml">Edit</span>
+        <span class="ml">View</span>
+        <span class="ml">Go</span>
+        <span class="ml">Help</span>
+      </div>
+      <div class="win-scroll" id="win-scroll">
+        <div class="scroll-content">
+          <img class="cloud-bg" src="https://framerusercontent.com/images/CY9nFVcElQuS0aRbAPoUP4Q5xU.jpeg" alt="">
+          <div class="scroll-inner">
+            <div class="tab-row">
+              <a class="tab-btn" href="/#">Portfolio</a>
+              <a class="tab-btn" href="#services">Services</a>
+              <a class="tab-btn" href="#tools">How I Work</a>
+              <a class="tab-btn" href="#faq">FAQ</a>
+            </div>
+            <div style="position:relative;margin-top:44px" class="">
+              <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/8d2b9d1f-d641-4062-9af5-a0a817bcc1e4_3840w.png?w=800&amp;q=80" style="width:1098px;height:130px;display:block" alt="" class="bg-center object-cover">
+              <div style="position:absolute;right:16px;bottom:12px;text-align:right" class="body-text">
+                <div class="">Product &amp; Research</div>
+                <div class="">princeonpurpose@gmail.com</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:24px;margin-top:36px" class="">
+              <div style="width:200px" class="">
+                <img src="https://www.dropbox.com/scl/fi/15x8muz2ozr70xmjxof86/princecv.png?rlkey=0uknvlx6vdcveqitiaqpsrwjy&st=7legxubt&raw=1" style="width:200px;height:200px;display:block" alt="Prince Michael portrait" class="object-cover bg-center">
+                <div style="height:16px" class=""></div>
+                <div class="body-text">Available for collaboration</div>
+                <div style="height:4px" class=""></div>
+                <a class="body-text" style="color:#1A00FF;text-decoration:none" href="mailto:princeonpurpose@gmail.com">
+                  princeonpurpose@gmail.com
+                </a>
+                <div style="height:24px" class=""></div>
+                <div class="body-text">Connect</div>
+                <div style="height:8px" class=""></div>
+                <div class="body-text" style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px">
+                  <span class="">/in</span>
+                  <a style="color:#1A00FF;text-decoration:none" href="https://linkedin.com/in/princeonpurpose" class="">
+                    linkedin.com/in/princeonpurpose
+                  </a>
+                </div>
+                <div class="body-text" style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px">
+                  <span class="">/gh</span>
+                  <a style="color:#1A00FF;text-decoration:none" href="https://github.com/princeonpurpose" class="">
+                    github.com/princeonpurpose
+                  </a>
+                </div>
+                <div class="body-text" style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px">
+                  <span class="">/x</span>
+                  <a style="color:#1A00FF;text-decoration:none" href="https://x.com/princeonpurpose" class="">
+                    x.com/princeonpurpose
+                  </a>
+                </div>
+                <div class="body-text" style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px">
+                  <span class="">/web</span>
+                  <a style="color:#1A00FF;text-decoration:none" href="https://princeonpurpose.com" class="">
+                    princeonpurpose.com
+                  </a>
+                </div>
+              </div>
+              <div style="width:650px" class="">
+                <div class="body-text">Product &amp; Research Lead | AI Product Engineer</div>
+                <div style="height:4px" class=""></div>
+                <h1 class="h-inter">Prince Michael</h1>
+                <div style="height:32px" class=""></div>
+                <p class="body-text" style="max-width:650px">
+                  I build AI products, conduct research, and develop technology that solves meaningful problems. I’m Co-founder &amp; CTO at Persat Labs, building Persat Finance, and Product &amp; Research Lead at The BeaconSmith. My work sits at the intersection of product strategy, research, and thoughtful execution, with a focus on healthcare, fintech, education, automation, and human-centered AI. I am driven by a simple belief: technology should improve lives in practical, lasting ways, especially across Africa.
+                </p>
+                <div id="work" style="margin-top:80px" class="">
+                  <h1 class="h-inter">Featured Projects</h1>
+                  <div style="height:24px" class=""></div>
+                  <div class="project-card" style="width:650px;margin-bottom:28px">
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/29ddbc46-0524-405b-8684-75127139dc0d_1600w.png" style="width:650px;height:488px;display:block" alt="Ignite Tomorrow project preview" class="object-cover bg-center">
+                    <div style="display:flex;justify-content:space-between;align-items:center;height:32px;margin-top:8px" class="">
+                      <span class="body-text">Ignite Tomorrow</span>
+                      <a class="see-btn" href="/#">See Project</a>
+                    </div>
+                  </div>
+                  <div class="project-card" style="width:650px;margin-bottom:28px">
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/16ce6ab3-14ec-4b42-81ab-785faebe70a2_1600w.png" style="width:650px;height:488px;display:block" alt="Unmute project preview" class="bg-center object-cover">
+                    <div style="display:flex;justify-content:space-between;align-items:center;height:32px;margin-top:8px" class="">
+                      <span class="body-text">Unmute</span>
+                      <a class="see-btn" href="https://liveunmute.com" target="_blank" rel="noreferrer noopener">See Project</a>
+                    </div>
+                    <p class="body-text" style="font-size:15px;margin-top:8px">
+                      AI-powered sign-language communication for healthcare. Two-way: the patient signs, the clinician speaks or types, and both sides understand each other in the room. Starting with ASL, with early access opening through the first pilot sites.
+                    </p>
+                  </div>
+                  <div class="project-card" style="width:650px;margin-bottom:28px">
+                    <img src="https://raw.githubusercontent.com/Persat-Labs/persat-finance/main/public/persatlogo.png" style="width:650px;height:488px;display:block;object-fit:contain;background:#17120f" alt="Persat Finance logo" class="bg-center">
+                    <div style="display:flex;justify-content:space-between;align-items:center;height:32px;margin-top:8px" class="">
+                      <span class="body-text">Persat Finance</span>
+                      <a class="see-btn" href="https://github.com/Persat-Labs/persat-finance" target="_blank" rel="noreferrer noopener">See Project</a>
+                    </div>
+                    <p class="body-text" style="font-size:15px;margin-top:8px">
+                      Peer-to-peer lending backed by Bitcoin. A borrower locks Bitcoin as collateral in a smart contract and receives USDC at fixed terms; every step is enforced on-chain, with no operator keys. Built at Persat Labs — currently in beta.
+                    </p>
+                  </div>
+                  <div class="project-card" style="width:650px;margin-bottom:28px">
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/03f94572-f38f-4890-afef-f8b231239d7d_1600w.png" style="width:650px;height:488px;display:block" alt="Wazobia Finance project preview" class="object-cover bg-center">
+                    <div style="display:flex;justify-content:space-between;align-items:center;height:32px;margin-top:8px" class="">
+                      <span class="body-text">Wazobia Finance</span>
+                      <a class="see-btn" href="/#">See Project</a>
+                    </div>
+                  </div>
+                  <div class="project-card" style="width:650px;margin-bottom:28px">
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/29ddbc46-0524-405b-8684-75127139dc0d_1600w.png" style="width:650px;height:488px;display:block" alt="Nigeria Tax Calculator project preview" class="object-cover bg-center">
+                    <div style="display:flex;justify-content:space-between;align-items:center;height:32px;margin-top:8px" class="">
+                      <span class="body-text">Nigeria Tax Calculator</span>
+                      <a class="see-btn" href="https://github.com/princeonpurpose/nigerian-tax-calculator" target="_blank" rel="noreferrer noopener">See Project</a>
+                    </div>
+                    <p class="body-text" style="font-size:15px;margin-top:8px">
+                      A web app for calculating Nigerian taxes under the 2025/2026 tax reform framework: personal and corporate income tax, VAT and capital gains, with saved history and filing reminders.
+                    </p>
+                  </div>
+                  <div class="project-card" style="width:650px;margin-bottom:28px">
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/16ce6ab3-14ec-4b42-81ab-785faebe70a2_1600w.png" style="width:650px;height:488px;display:block" alt="Stafflite project preview" class="bg-center object-cover">
+                    <div style="display:flex;justify-content:space-between;align-items:center;height:32px;margin-top:8px" class="">
+                      <span class="body-text">Stafflite</span>
+                      <a class="see-btn" href="/#">
+                        See Project
+                      </a>
+                    </div>
+                  </div>
+                  <div class="project-card" style="width:650px;margin-bottom:28px">
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/03f94572-f38f-4890-afef-f8b231239d7d_1600w.png" style="width:650px;height:488px;display:block" alt="Beaconsmith Research project preview" class="object-cover bg-center">
+                    <div style="display:flex;justify-content:space-between;align-items:center;height:32px;margin-top:8px" class="">
+                      <span class="body-text">Beaconsmith Research</span>
+                      <a class="see-btn" href="/#">See Project</a>
+                    </div>
+                  </div>
+                  <div style="display:flex;justify-content:center;align-items:center;gap:12px;margin-top:32px" class="">
+                    <span class="body-text">
+                      Interested in working together?
+                    </span>
+                    <a class="see-btn" href="mailto:princeonpurpose@gmail.com">Start a Conversation</a>
+                  </div>
+                </div>
+                <div id="services" style="margin-top:80px" class="">
+                  <h1 class="h-inter">Services</h1>
+                  <div style="height:24px" class=""></div>
+                  <div style="display:flex;flex-direction:column;gap:16px;width:650px" class="">
+                    <div style="border:1px solid #000;padding:16px 20px;background:rgba(255,255,255,0.15)" class="">
+                      <div class="body-text"><strong>AI Product Strategy</strong></div>
+                      <div style="height:4px" class=""></div>
+                      <div class="body-text">Helping teams shape clear product direction, meaningful use cases, and thoughtful execution.</div>
+                    </div>
+                    <div style="border:1px solid #000;padding:16px 20px;background:rgba(255,255,255,0.15)" class="">
+                      <div class="body-text"><strong>Product Research</strong></div>
+                      <div style="height:4px" class=""></div>
+                      <div class="body-text">Research that sharpens decisions, validates opportunities, and grounds product work in real needs.</div>
+                    </div>
+                    <div style="border:1px solid #000;padding:16px 20px;background:rgba(255,255,255,0.15)" class="">
+                      <div class="body-text"><strong>AI Automation</strong></div>
+                      <div style="height:4px" class=""></div>
+                      <div class="body-text">Designing practical automation systems that reduce friction and create measurable value.</div>
+                    </div>
+                    <div style="border:1px solid #000;padding:16px 20px;background:rgba(255,255,255,0.15)" class="">
+                      <div class="body-text"><strong>MVP Development</strong></div>
+                      <div style="height:4px" class=""></div>
+                      <div class="body-text">Building early versions of products that are lean, useful, and ready to learn from.</div>
+                    </div>
+                    <div style="border:1px solid #000;padding:16px 20px;background:rgba(255,255,255,0.15)" class="">
+                      <div class="body-text"><strong>Technical Consulting</strong></div>
+                      <div style="height:4px" class=""></div>
+                      <div class="body-text">Advising founders and teams on product thinking, research direction, and technology choices.</div>
+                    </div>
+                    <div style="border:1px solid #000;padding:16px 20px;background:rgba(255,255,255,0.15)" class="">
+                      <div class="body-text"><strong>Startup Product Design</strong></div>
+                      <div style="height:4px" class=""></div>
+                      <div class="body-text">Creating product experiences that are clear, useful, and aligned with the ambition of the business.</div>
+                    </div>
+                    <div style="border:1px solid #000;padding:16px 20px;background:rgba(255,255,255,0.15)" class="">
+                      <div class="body-text"><strong>AI Safety Research</strong></div>
+                      <div style="height:4px" class=""></div>
+                      <div class="body-text">Exploring the ethical, practical, and societal dimensions of AI systems and deployment.</div>
+                    </div>
+                  </div>
+                </div>
+                <div id="tools" style="margin-top:80px" class="">
+                  <h1 class="h-inter">How I Work</h1>
+                  <div style="height:24px" class=""></div>
+                  <div style="display:grid;grid-template-columns:repeat(4,152px);gap:16px" class="">
+                    <div class="tool-tile" style="background:transparent;box-shadow:inset -1px -1px 0 0 #0A0A0A,inset 1px 1px 0 0 #FFFFFF,inset -2px -2px 0 0 #808080,inset 2px 2px 0 0 #DEDEDE;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px">
+                      <div style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#000" class="">
+                        ✓
+                      </div>
+                      <div class="body-text">
+                        <strong class="">Research-Led</strong>
+                      </div>
+                      <div style="font-family:Georgia,serif;font-size:13px;color:#808080" class="">
+                        Decisions grounded in evidence
+                      </div>
+                    </div>
+                    <div class="tool-tile" style="background:transparent;box-shadow:inset -1px -1px 0 0 #0A0A0A,inset 1px 1px 0 0 #FFFFFF,inset -2px -2px 0 0 #808080,inset 2px 2px 0 0 #DEDEDE;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px">
+                      <div style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#000">
+                        ★
+                      </div>
+                      <div class="body-text">
+                        <strong class="">Purposeful</strong>
+                      </div>
+                      <div style="font-family:Georgia,serif;font-size:13px;color:#808080" class="">
+                        Impact before scale
+                      </div>
+                    </div>
+                    <div class="tool-tile" style="background:transparent;box-shadow:inset -1px -1px 0 0 #0A0A0A,inset 1px 1px 0 0 #FFFFFF,inset -2px -2px 0 0 #808080,inset 2px 2px 0 0 #DEDEDE;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px">
+                      <div style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#000">
+                        🎯
+                      </div>
+                      <div class="body-text">
+                        <strong class="">Builder-Minded</strong>
+                      </div>
+                      <div style="font-family:Georgia,serif;font-size:13px;color:#808080" class="">
+                        From idea to execution
+                      </div>
+                    </div>
+                    <div class="tool-tile" style="background:transparent;box-shadow:inset -1px -1px 0 0 #0A0A0A,inset 1px 1px 0 0 #FFFFFF,inset -2px -2px 0 0 #808080,inset 2px 2px 0 0 #DEDEDE;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px">
+                      <div style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#000">
+                        🛠
+                      </div>
+                      <div class="body-text"><strong>Human-Centered</strong></div>
+                      <div style="font-family:Georgia,serif;font-size:13px;color:#808080" class="">
+                        Designed for real people
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div id="faq" style="margin-top:80px" class="">
+                  <h1 class="h-inter">FAQ</h1>
+                  <div style="height:16px" class=""></div>
+                  <div class="faq-item">
+                    <div class="faq-row" onclick="var r=this;r.classList.toggle('open');var t=r.querySelector('.faq-toggle');if(t)t.textContent=r.classList.contains('open')?'−':'+';">
+                      <span class="">What do you build?</span>
+                      <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">I build AI products, research-driven tools, and technology that solves real problems — including Unmute, a sign-language platform for healthcare, and Persat Finance, Bitcoin-backed peer-to-peer lending.</div>
+                  </div>
+                  <div style="height:8px" class=""></div>
+                  <div class="faq-item">
+                    <div class="faq-row" onclick="var r=this;r.classList.toggle('open');var t=r.querySelector('.faq-toggle');if(t)t.textContent=r.classList.contains('open')?'−':'+';">
+                      <span class="">What industries do you work in?</span>
+                      <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">My work spans healthcare, fintech, education, automation, startups, research, and human-centered technology.</div>
+                  </div>
+                  <div style="height:8px" class=""></div>
+                  <div class="faq-item">
+                    <div class="faq-row" onclick="var r=this;r.classList.toggle('open');var t=r.querySelector('.faq-toggle');if(t)t.textContent=r.classList.contains('open')?'−':'+';">
+                      <span class="">Are you available for collaborations?</span>
+                      <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">Yes. I’m often open to collaborations, partnerships, and research opportunities with thoughtful teams.</div>
+                  </div>
+                  <div style="height:8px" class=""></div>
+                  <div class="faq-item">
+                    <div class="faq-row" onclick="var r=this;r.classList.toggle('open');var t=r.querySelector('.faq-toggle');if(t)t.textContent=r.classList.contains('open')?'−':'+';">
+                      <span class="">Can you help build MVPs?</span>
+                      <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">Absolutely. I can help shape, build, and refine early-stage products from concept through launch.</div>
+                  </div>
+                  <div style="height:8px" class=""></div>
+                  <div class="faq-item">
+                    <div class="faq-row" onclick="var r=this;r.classList.toggle('open');var t=r.querySelector('.faq-toggle');if(t)t.textContent=r.classList.contains('open')?'−':'+';">
+                      <span class="">Do you conduct AI research?</span>
+                      <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">Yes. I work on AI research and product development with a focus on responsible, useful applications.</div>
+                  </div>
+                  <div style="margin-top:32px;text-align:center" class="">
+                    <div class="body-text">I’m always interested in collaborations, research partnerships, startup conversations, and speaking invitations.</div>
+                    <div style="height:8px" class=""></div>
+                    <a class="h-inter" style="color:#1A00FF;text-decoration:none" href="mailto:princeonpurpose@gmail.com">
+                      princeonpurpose@gmail.com
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div style="width:200px;position:relative" class=""></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="status-bar">
+        <div class="status-panel">404 object(s)</div>
+      </div>
+    </div>
+    <div id="music-player" style="position: absolute; left: 60%; top: 120px; width: 340px; background: rgb(192, 192, 192); box-shadow: rgb(10, 10, 10) -1px -1px 0px 0px inset, rgb(222, 222, 222) 1px 1px 0px 0px inset, rgb(128, 128, 128) -2px -2px 0px 0px inset, rgb(255, 255, 255) 2px 2px 0px 0px inset; z-index: 30; flex-direction: column; animation: 0.28s ease-out 0s 1 normal none running winOpen; display: none;">
+      <div class="title-bar" id="music-title-bar" style="cursor:move;user-select:none">
+        <img src="https://framerusercontent.com/images/C2rNcoyAF0EcMLLTKXoNk7Ooaf4.png" style="width:14px;height:14px;image-rendering:pixelated" alt="">
+        <span class="title-bar-title">Now Playing</span>
+        <div style="flex:1"></div>
+        <a href="#" id="music-close" class="win-close">
+          <svg width="8" height="7" viewBox="0 0 8 7">
+            <path d="M0 0 L8 7 M8 0 L0 7" stroke="#000" stroke-width="1"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="menu-bar">
+        <span class="ml">File</span>
+        <span class="ml">View</span>
+        <span class="ml">Play</span>
+        <span class="ml">Help</span>
+      </div>
+      <div style="padding:16px;display:flex;flex-direction:column;gap:12px">
+        <div class="win98-sunken" style="padding:10px;background:#000;color:#00FF00;font-family:'VT323',monospace;font-size:18px;line-height:1.2;min-height:60px">
+          <div id="mp-track" style="color:#00FF00">♪ Press Play to Begin</div>
+          <div id="mp-artist" style="color:#808080;font-size:14px;margin-top:4px"></div>
+        </div>
+        <div style="display:flex;gap:6px;justify-content:center">
+          <button id="mp-prev" class="win98-raised pixel-text" style="width:48px;height:36px;font-size:16px;border:0;cursor:pointer">
+            ◀◀
+          </button>
+          <button id="mp-play" class="win98-raised pixel-text" style="width:60px;height:36px;font-size:16px;border:0;cursor:pointer">
+            ▶ Play
+          </button>
+          <button id="mp-pause" class="win98-raised pixel-text" style="width:60px;height:36px;font-size:16px;border:0;cursor:pointer">
+            ❚❚ Pause
+          </button>
+          <button id="mp-next" class="win98-raised pixel-text" style="width:48px;height:36px;font-size:16px;border:0;cursor:pointer">
+            ▶▶
+          </button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="pixel-text" style="font-size:13px">Vol</span>
+          <input id="mp-vol" type="range" min="0" max="1" step="0.05" value="0.6" style="flex:1">
+        </div>
+        <div id="mp-playlist" class="win98-sunken" style="background:#fff;max-height:120px;overflow-y:auto;font-family:Georgia,serif;font-size:14px">
+          <div style="padding: 6px 10px; cursor: pointer; background: rgb(0, 0, 128); color: rgb(255, 255, 255);">
+            1. Quiet Signal
+          </div>
+          <div style="padding: 6px 10px; cursor: pointer; color: rgb(0, 0, 0);">
+            2. Focus Mode
+          </div>
+          <div style="padding: 6px 10px; cursor: pointer; color: rgb(0, 0, 0);">
+            3. Late Build
+          </div>
+          <div style="padding: 6px 10px; cursor: pointer; color: rgb(0, 0, 0);">
+            4. Research Flow
+          </div>
+        </div>
+        <audio id="mp-audio" preload="none"></audio>
+      </div>
+      <div class="status-bar">
+        <div class="status-panel" id="mp-status">Ready</div>
+      </div>
+    </div>
+    <script>
+      (function(){var tracks=[{title:'Quiet Signal',artist:'Prince Michael',src:'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Impact%20Moderato.mp3'},{title:'Focus Mode',artist:'Prince Michael',src:'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cipher.mp3'},{title:'Late Build',artist:'Prince Michael',src:'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3'},{title:'Research Flow',artist:'Prince Michael',src:'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wallpaper.mp3'}];var audio=document.getElementById('mp-audio');var idx=0;var pl=document.getElementById('mp-playlist');var trackEl=document.getElementById('mp-track');var artistEl=document.getElementById('mp-artist');var status=document.getElementById('mp-status');function renderPL(){pl.innerHTML='';tracks.forEach(function(t,i){var d=document.createElement('div');d.style.cssText='padding:6px 10px;cursor:pointer;'+(i===idx?'background:#000080;color:#fff':'color:#000');d.textContent=(i+1)+'. '+t.title+' — '+t.artist;d.addEventListener('click',function(){idx=i;load(true)});pl.appendChild(d)})}function load(autoplay){var t=tracks[idx];audio.src=t.src;trackEl.textContent='♪ '+t.title;artistEl.textContent=t.artist;renderPL();if(autoplay){audio.play().then(function(){status.textContent='Playing'}).catch(function(){status.textContent='Click Play'})}}document.getElementById('mp-play').addEventListener('click',function(){if(!audio.src)load(false);audio.play().then(function(){status.textContent='Playing'}).catch(function(){status.textContent='Error'})});document.getElementById('mp-pause').addEventListener('click',function(){audio.pause();status.textContent='Paused'});document.getElementById('mp-next').addEventListener('click',function(){idx=(idx+1)%tracks.length;load(true)});document.getElementById('mp-prev').addEventListener('click',function(){idx=(idx-1+tracks.length)%tracks.length;load(true)});document.getElementById('mp-vol').addEventListener('input',function(e){audio.volume=parseFloat(e.target.value)});audio.volume=0.6;audio.addEventListener('ended',function(){idx=(idx+1)%tracks.length;load(true)});document.getElementById('music-close').addEventListener('click',function(e){e.preventDefault();document.getElementById('music-player').style.display='none';audio.pause()});var mp=document.getElementById('music-player');var tb=document.getElementById('music-title-bar');var dragging=false,ox=0,oy=0,started=false;tb.addEventListener('mousedown',function(e){if(e.target.closest('.win-close'))return;dragging=true;started=false;var r=mp.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;e.preventDefault()});document.addEventListener('mousemove',function(e){if(!dragging)return;if(!started){var r=mp.getBoundingClientRect();mp.style.left=r.left+'px';mp.style.top=r.top+'px';started=true}mp.style.left=Math.max(0,Math.min(window.innerWidth-100,e.clientX-ox))+'px';mp.style.top=Math.max(0,Math.min(window.innerHeight-50,e.clientY-oy))+'px'});document.addEventListener('mouseup',function(){dragging=false});renderPL()})();
+    </script>
+    <div id="linkedin-popup" style="position: absolute; left: 10%; top: 120px; width: 300px; background: rgb(192, 192, 192); box-shadow: rgb(10, 10, 10) -1px -1px 0px 0px inset, rgb(222, 222, 222) 1px 1px 0px 0px inset, rgb(128, 128, 128) -2px -2px 0px 0px inset, rgb(255, 255, 255) 2px 2px 0px 0px inset; z-index: 60; flex-direction: column; animation: 0.28s ease-out 0s 1 normal none running winOpen; display: none;">
+      <div class="title-bar" id="ig-title-bar" style="cursor:move;user-select:none">
+        <img src="https://img.icons8.com/?size=100&id=60ZV_wYC0BM2&format=png&color=000000" style="width:14px;height:14px;image-rendering:pixelated" alt="">
+        <span class="title-bar-title">LinkedIn</span>
+        <div style="flex:1"></div>
+        <a href="#" id="ig-close" class="win-close">
+          <svg width="8" height="7" viewBox="0 0 8 7">
+            <path d="M0 0 L8 7 M8 0 L0 7" stroke="#000" stroke-width="1"></path>
+          </svg>
+        </a>
+      </div>
+      <div style="padding:24px 16px;display:flex;flex-direction:column;gap:16px;align-items:center;">
+        <img src="https://img.icons8.com/?size=100&id=60ZV_wYC0BM2&format=png&color=000000" alt="LinkedIn" style="width:56px;height:56px;image-rendering:pixelated">
+        <div class="body-text" style="text-align:center;font-size:15px;line-height:1.4;">
+          Connect with me on LinkedIn for research, product, and startup conversations.
+        </div>
+        <a href="https://linkedin.com/in/princeonpurpose" target="_blank" rel="noopener noreferrer" class="win98-raised pixel-text" style="text-decoration:none; padding: 6px 16px; display:inline-flex; align-items:center; font-size:17px; color:#000;">
+          linkedin.com/in/princeonpurpose
+        </a>
+      </div>
+    </div>
+    <script id="ig-popup-logic">
+      (function(){
+        var win=document.getElementById('linkedin-popup');
+        var tb=document.getElementById('ig-title-bar');
+        var close=document.getElementById('ig-close');
+        if(!win) return;
+
+        var dragging=false, ox=0, oy=0, started=false;
+        if(tb) {
+          tb.addEventListener('mousedown', function(e){
+            if(e.target.closest('.win-close')) return;
+            dragging=true; started=false;
+            var r=win.getBoundingClientRect();
+            ox=e.clientX-r.left; oy=e.clientY-r.top;
+            e.preventDefault();
+          });
+        }
+        document.addEventListener('mousemove', function(e){
+          if(!dragging) return;
+          if(!started){
+            var r=win.getBoundingClientRect();
+            win.style.left=r.left+'px'; win.style.top=r.top+'px'; win.style.transform='none';
+            started=true;
+          }
+          win.style.left=Math.max(0,Math.min(window.innerWidth-100,e.clientX-ox))+'px';
+          win.style.top=Math.max(0,Math.min(window.innerHeight-50,e.clientY-oy))+'px';
+        });
+        document.addEventListener('mouseup', function(){ dragging=false; });
+
+        if(close) {
+          close.addEventListener('click', function(e){
+            e.preventDefault();
+            win.style.display='none';
+          });
+        }
+      })();
+    </script>
+    <script id="retro98-boot-script">
+      (function(){var bios=document.getElementById('bios-screen');var login=document.getElementById('login-screen');var homeWin=document.getElementById('home-window');var flash=document.getElementById('crt-flash');var rip=document.getElementById('rip-overlay');if(bios)bios.style.display='block';if(login)login.style.display='none';if(homeWin)homeWin.style.display='none';try{sessionStorage.removeItem('retro98_booted');localStorage.removeItem('retro98_booted')}catch(e){}function showHome(){if(homeWin)homeWin.style.display='flex';var ig=document.getElementById('linkedin-popup');if(ig)ig.style.display='flex';}function gotoLogin(){bios.style.display='none';login.style.display='block'}function gotoDesktop(){flash.classList.add('flashing');setTimeout(function(){flash.classList.add('squish')},180);setTimeout(function(){login.style.display='none';flash.classList.remove('flashing','squish');showHome()},520)}var lines=[{sel:'[data-line="1"] .bios-val',text:':Prince Portfolio'},{sel:'[data-line="2"] .bios-val',text:':Product & Research Lead | AI Product Engineer'},{sel:'[data-line="3"] .bios-val',text:':AI Products'},{sel:'[data-line="4"] .bios-val',text:':Unmute • Persat Labs • The BeaconSmith'},{sel:'[data-line="5"] .bios-val',text:':Enugu, Nigeria'},{sel:'[data-line="6"] .bios-val',text:':Build technology that improves lives'}];var li=0;function typeLine(){if(li>=lines.length)return;var L=lines[li];var el=document.querySelector(L.sel);var i=0;var iv=setInterval(function(){if(!el){clearInterval(iv);return}el.textContent=L.text.slice(0,++i);if(i>=L.text.length){clearInterval(iv);li++;setTimeout(typeLine,200)}},25)}typeLine();document.addEventListener('keydown',function(e){if(login.style.display==='none'&&bios.style.display!=='none'){if(e.key==='Enter'){gotoLogin()}else if(e.key==='f'||e.key==='F'){rip.style.display='flex';setTimeout(function(){rip.style.display='none'},600)}}else if(login.style.display==='block'){if(e.key==='Enter'){gotoDesktop()}}});var cb=document.getElementById('confirm-btn');if(cb)cb.addEventListener('click',gotoDesktop);var wc=document.getElementById('win-close');if(wc)wc.addEventListener('click',function(e){e.preventDefault();homeWin.style.display='none'});document.querySelectorAll('.tab-btn[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var id=a.getAttribute('href').slice(1);var t=document.getElementById(id);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})})})();
+    </script>
+
+    <script id="home-window-drag-script">
+      (function(){var win=document.getElementById('home-window');var titleBar=win&&win.querySelector('.title-bar');var closeBtn=document.getElementById('win-close');var myComputer=document.querySelector('.desktop-only-icons a:first-child');if(!win||!titleBar)return;var isDragging=false;var offsetX=0;var offsetY=0;var startedDrag=false;titleBar.style.cursor='move';titleBar.style.userSelect='none';titleBar.addEventListener('mousedown',function(e){if(e.target.closest('.win-close'))return;isDragging=true;startedDrag=false;var rect=win.getBoundingClientRect();offsetX=e.clientX-rect.left;offsetY=e.clientY-rect.top;e.preventDefault()});document.addEventListener('mousemove',function(e){if(!isDragging)return;if(!startedDrag){var rect=win.getBoundingClientRect();win.style.left=rect.left+'px';win.style.top=rect.top+'px';win.style.transform='none';startedDrag=true}var newX=e.clientX-offsetX;var newY=e.clientY-offsetY;newX=Math.max(0,Math.min(window.innerWidth-100,newX));newY=Math.max(0,Math.min(window.innerHeight-50,newY));win.style.left=newX+'px';win.style.top=newY+'px'});document.addEventListener('mouseup',function(){isDragging=false});if(closeBtn){closeBtn.addEventListener('click',function(e){e.preventDefault();win.style.display='none'})}if(myComputer){myComputer.addEventListener('click',function(e){e.preventDefault();win.style.display='flex'})}})();
+    </script>
+
+    <script id="music-tracks-override">
+      (function(){var tracks=[{title:'Quiet Signal',artist:'Prince Michael',src:'https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/user-files/20741284-9786-4b72-85d3-26843b274843/8ae9205c-12f8-4470-b1b8-8fbc1c0e3c4f-output-3-.opus?v=1778454243072'},{title:'Focus Mode',artist:'Prince Michael',src:'https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/user-files/20741284-9786-4b72-85d3-26843b274843/a36cbda9-5745-4317-b7bf-a43824c94848-output.opus?v=1778453970028'},{title:'Late Build',artist:'Prince Michael',src:'https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/user-files/20741284-9786-4b72-85d3-26843b274843/f2fb8bb5-2e89-4437-ab67-eec589414756-output-1-.opus?v=1778454081102'},{title:'Research Flow',artist:'Prince Michael',src:'https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/user-files/20741284-9786-4b72-85d3-26843b274843/c383b2b5-bcad-43ae-8798-c26f4d4ce682-output-2-.opus?v=1778454157780'}];var audio=document.getElementById('mp-audio');var pl=document.getElementById('mp-playlist');var trackEl=document.getElementById('mp-track');var artistEl=document.getElementById('mp-artist');var status=document.getElementById('mp-status');var idx=0;function renderPL(){pl.innerHTML='';tracks.forEach(function(t,i){var d=document.createElement('div');d.style.cssText='padding:6px 10px;cursor:pointer;'+(i===idx?'background:#000080;color:#fff':'color:#000');d.textContent=(i+1)+'. '+t.title;d.addEventListener('click',function(){idx=i;load(true)});pl.appendChild(d)})}function load(autoplay){var t=tracks[idx];audio.src=t.src;trackEl.textContent='♪ '+t.title;artistEl.textContent=t.artist;renderPL();if(autoplay){audio.play().then(function(){status.textContent='Playing'}).catch(function(){status.textContent='Click Play'})}}var play=document.getElementById('mp-play');var pause=document.getElementById('mp-pause');var next=document.getElementById('mp-next');var prev=document.getElementById('mp-prev');var newPlay=play.cloneNode(true);play.parentNode.replaceChild(newPlay,play);var newPause=pause.cloneNode(true);pause.parentNode.replaceChild(newPause,pause);var newNext=next.cloneNode(true);next.parentNode.replaceChild(newNext,next);var newPrev=prev.cloneNode(true);prev.parentNode.replaceChild(newPrev,prev);newPlay.addEventListener('click',function(){if(!audio.src)load(false);audio.play().then(function(){status.textContent='Playing'}).catch(function(){status.textContent='Error'})});newPause.addEventListener('click',function(){audio.pause();status.textContent='Paused'});newNext.addEventListener('click',function(){idx=(idx+1)%tracks.length;load(true)});newPrev.addEventListener('click',function(){idx=(idx-1+tracks.length)%tracks.length;load(true)});var newAudio=audio.cloneNode(true);audio.parentNode.replaceChild(newAudio,audio);audio=newAudio;audio.volume=0.6;audio.addEventListener('ended',function(){idx=(idx+1)%tracks.length;load(true)});document.getElementById('mp-vol').addEventListener('input',function(e){audio.volume=parseFloat(e.target.value)});renderPL()})();
+    </script>
+
+    <script id="global-sfx-script">
+      (function(){var clickSrc='https://motionape-website.s3.us-east-1.amazonaws.com/Freebies/SoundFX/Sounds/Mouse-click/Click-09.mp3';var clickPool=[];var poolSize=4;for(var i=0;i<poolSize;i++){var a=new Audio(clickSrc);a.volume=0.7;a.loop=false;a.preload='auto';clickPool.push(a)}var poolIdx=0;var audioUnlocked=false;function unlockAudio(){if(audioUnlocked)return;audioUnlocked=true;clickPool.forEach(function(a){try{a.play().then(function(){a.pause();a.currentTime=0}).catch(function(){})}catch(e){}});try{loginChime.play().then(function(){loginChime.pause();loginChime.currentTime=0}).catch(function(){})}catch(e){}}function playClick(){var a=clickPool[poolIdx];poolIdx=(poolIdx+1)%poolSize;try{a.currentTime=0;a.play().catch(function(){})}catch(e){}}document.addEventListener('click',function(e){unlockAudio();var t=e.target;if(!t)return;if(t.closest('input,textarea,select,[contenteditable=true]'))return;var interactive=t.closest('button,a,[role=button],[onclick],.tab-btn,.see-btn,.desktop-icon,.win-close,.confirm-btn,.faq-row,.tool-tile,.menu-bar .ml,#mp-play,#mp-pause,#mp-next,#mp-prev,.win98-raised');if(!interactive)return;if(interactive.disabled||interactive.getAttribute('aria-disabled')==='true')return;playClick()},true);document.addEventListener('keydown',unlockAudio,true);document.addEventListener('touchstart',unlockAudio,true);var loginChime=new Audio('https://framerusercontent.com/assets/TNuCtwiWG8HneplwZMJsoi4I0N0.mp3');loginChime.volume=0.6;loginChime.loop=false;loginChime.preload='auto';function playChime(){try{loginChime.currentTime=0;loginChime.play().catch(function(){})}catch(e){}}function loginVisible(){var login=document.getElementById('login-screen');return login&&login.style.display==='block'}var cb=document.getElementById('confirm-btn');if(cb){cb.addEventListener('click',function(){if(loginVisible())setTimeout(playChime,80)})}document.addEventListener('keydown',function(e){if(e.key==='Enter'&&loginVisible())setTimeout(playChime,80)})})();
+    </script>
+  
+</body></html>
