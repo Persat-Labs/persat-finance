@@ -1,17 +1,20 @@
 {
   "network": "Arc Mainnet",
   "chainId": 5042,
-  "deployedAt": "2026-10-24T13:56:12.502Z",
-  "deployer": "0x96cb116869808e935b870E94517f6F58CDED5cDE",
-  "registry": "0x46725a32b46f5388be1237e2847694fdecab3b3c",
-  "vault": "0x48396168c79fce1c4b002c1f8f660b0f73dd43f6",
-  "cirBtc": "0x9b6ef2eb94fc756d2521ddc42baeb4ec3a3454c4",
+  "deployedAt": "2026-12-09T11:18:23.052Z",
+  "deployer": "0x6948aD7851c915f7600cC4BC3fBD506Fd8501feB",
+  "owner": "0xC0DB1317cD6d259638F3E654A717499a1338C8fc",
+  "deployBlock": 35449439,
+  "pegGuard": "0x65eff98caf9cefb719e0c3b4cfdb83e682ec7025",
+  "registry": "0xd46bfe665c4f07105d9bdf1581051d2ca9024c52",
+  "vault": "0x18c0ef02904ca1eca9c3ccaeeffcf93ade91f497",
+  "cirBtc": "0x171A4217b86A807A64eB94757Db6849fb4bDbAA0",
   "usdc": "0x3600000000000000000000000000000000000000",
   "priceFeed": "0xa109B535C70C8Be9995be64Bb6751AcDB27e03De",
   "explorerUrls": {
-    "registry": "https://explorer.arc.io/address/0x46725a32b46f5388be1237e2847694fdecab3b3c",
-    "vault": "https://explorer.arc.io/address/0x48396168c79fce1c4b002c1f8f660b0f73dd43f6",
-    "cirBtc": "https://explorer.arc.io/address/0x9b6ef2eb94fc756d2521ddc42baeb4ec3a3454c4",
+    "registry": "https://explorer.arc.io/address/0xd46bfe665c4f07105d9bdf1581051d2ca9024c52",
+    "vault": "https://explorer.arc.io/address/0x18c0ef02904ca1eca9c3ccaeeffcf93ade91f497",
+    "cirBtc": "https://explorer.arc.io/address/0x171A4217b86A807A64eB94757Db6849fb4bDbAA0",
     "usdc": "https://explorer.arc.io/address/0x3600000000000000000000000000000000000000",
     "priceFeed": "https://explorer.arc.io/address/0xa109B535C70C8Be9995be64Bb6751AcDB27e03De"
   }
