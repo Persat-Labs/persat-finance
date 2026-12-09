@@ -41,7 +41,7 @@ Audit round 2 + bridge analysis (branch `fix/audit-round2-bridge`, see the desig
 - Admin: `/admin` in the app (nav link "Admin"). Anyone can read the protocol state; actions are enforced by `onlyOwner` on-chain. With a Safe owner, each signer clicks Approve (`approveHash` on the Safe) and any signer clicks Execute once the threshold is reached (`execTransaction` with pre-validated signatures); no Safe web app or transaction service is needed. `acceptOwnership()` after deployment can be done from this page.
 
 Audit round 4 (branch `fix/audit-round4`, see the design doc):
-- Minimum deal and offer: 100 USDC. Offers expire after 7 days; creators can decline an offer (`rejectCounterOffer`), which also bars that address from the order.
+- Minimum deal and offer: 1 USDC (lowered from 100 USDC for the test deployment, Dec 2026; raise it before a public launch). Offers expire after 7 days; creators can decline an offer (`rejectCounterOffer`), which also bars that address from the order.
 - Bounded reads: `getActiveCounterOffers`, `getCounterOffersPage`, `getOpenPublicDeals`, `getInvitations` (reserved deals are no longer added to the invitee's `getUserDeals` until claimed).
 - Vault: `addCollateral` for borrowers; `pauseLiquidations(duration)` (max 24 h + 6 h grace, 3-day cooldown); `renounceOwnership` disabled on both contracts.
 - Deploy script rebuilds the contracts and checks the cirBTC pool TWAP against the oracle before any transaction; staleness threshold 3 h.

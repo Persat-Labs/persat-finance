@@ -1040,7 +1040,7 @@ export default function Landing() {
                 <ul className="flex flex-col gap-3 text-sm text-[#ebe0d9] mb-8">
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-[#ffb86b] shrink-0" />
-                    <span>Offers stay valid for 7 days; minimum loan 100 USDC</span>
+                    <span>Offers stay valid for 7 days; minimum loan 1 USDC</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-[#ffb86b] shrink-0" />
@@ -1348,7 +1348,7 @@ export default function Landing() {
               },
               {
                 q: 'How does a loan start once terms are agreed?',
-                a: 'Nothing moves when an order is posted, an offer is made or accepted. The lender approves the USDC and the borrower approves the cirBTC; whichever side is ready second starts the loan, within 24 hours of the deal being accepted. The collateral and the USDC move in the same transaction, so nobody sends funds first. Offers stay valid for 7 days, and the minimum loan is 100 USDC.',
+                a: 'Nothing moves when an order is posted, an offer is made or accepted. The lender approves the USDC and the borrower approves the cirBTC; whichever side is ready second starts the loan, within 24 hours of the deal being accepted. The collateral and the USDC move in the same transaction, so nobody sends funds first. Offers stay valid for 7 days, and the minimum loan is 1 USDC.',
               },
               {
                 q: 'What tokens are supported on Arc?',

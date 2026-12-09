@@ -64,7 +64,7 @@ contract AccountingHandler is Test {
         if (usdc.paused()) usdc.setPaused(false);
         if (cirBtc.paused()) cirBtc.setPaused(false);
         if (usdc.isBlacklisted(b) || usdc.isBlacklisted(l) || cirBtc.isBlacklisted(b)) return;
-        principal = bound(principal, 100e6, 200_000e6);
+        principal = bound(principal, 1e6, 200_000e6);
         rate = bound(rate, 1, 3_000);
         months = uint8(bound(months, 1, 12));
         feed.setFresh();

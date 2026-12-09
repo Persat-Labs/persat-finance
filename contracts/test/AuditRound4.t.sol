@@ -10,12 +10,16 @@ contract AuditRound4Test is AuditRound2Test {
         bytes16 small = _id(borrower, "r4-small");
         vm.prank(borrower);
         vm.expectRevert(PersatDealRegistry.PrincipalTooLow.selector);
-        registry.proposeDeal(small, true, address(0), 99e6, COLLATERAL, RATE_BPS, DURATION, PersatDealRegistry.Visibility.Public, bytes32(0));
+        registry.proposeDeal(small, true, address(0), 999_999, COLLATERAL, RATE_BPS, DURATION, PersatDealRegistry.Visibility.Public, bytes32(0));
+
+        bytes16 oneUsdc = _id(borrower, "r4-one");
+        vm.prank(borrower);
+        registry.proposeDeal(oneUsdc, true, address(0), 1e6, COLLATERAL, RATE_BPS, DURATION, PersatDealRegistry.Visibility.Public, bytes32(0));
 
         bytes16 id = _proposePublic("r4-min");
         vm.prank(lender);
         vm.expectRevert(PersatDealRegistry.PrincipalTooLow.selector);
-        registry.submitCounterOffer(id, 99e6, COLLATERAL, RATE_BPS, DURATION);
+        registry.submitCounterOffer(id, 999_999, COLLATERAL, RATE_BPS, DURATION);
     }
 
     function test_R4_InvitationsAreKeptApartFromUserDeals() public {

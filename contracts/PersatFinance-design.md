@@ -68,9 +68,9 @@ Regression tests: `contracts/test/AuditRound2.t.sol` (tokens mimic Circle's blac
 
 | ID | Finding | Change |
 |----|---------|--------|
-| R4-01 | 50 throwaway addresses could fill an order's offer slots | Minimum offer of 100 USDC, offers expire after 7 days, the creator can decline an offer and that address cannot offer again on the order |
+| R4-01 | 50 throwaway addresses could fill an order's offer slots | Minimum offer (100 USDC in round 4, lowered to 1 USDC for the test deployment), offers expire after 7 days, the creator can decline an offer and that address cannot offer again on the order |
 | R4-02 | Offer/cancel loops grew the offer array without bound, eventually breaking reads | `getActiveCounterOffers` returns only live offers (at most 50); history is read with `getCounterOffersPage` |
-| R4-03 | Cheap public orders and reserved invitations pushed real deals out of the windows the UI reads | Minimum deal of 100 USDC; open orders have their own index (`getOpenPublicDeals`), invitations their own (`getInvitations`) |
+| R4-03 | Cheap public orders and reserved invitations pushed real deals out of the windows the UI reads | Minimum deal (100 USDC in round 4, lowered to 1 USDC for the test deployment); open orders have their own index (`getOpenPublicDeals`), invitations their own (`getInvitations`) |
 | R4-04 | Borrowers could not defend a position | `addCollateral` on active loans |
 | R4-05 | No way to stop liquidations during an oracle incident | `pauseLiquidations`: at most 24 h, plus a 6 h grace, then a 3-day cooldown |
 | R4-06 | Renouncing ownership while paused froze the protocol | `renounceOwnership` reverts on both contracts |

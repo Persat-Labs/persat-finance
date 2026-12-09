@@ -224,7 +224,7 @@ export function parseOnchainError(error: unknown): string {
   if (msg.includes('dealexpired')) return 'This offer has expired (30 days). Ask for a new one.'
   if (msg.includes('activationwindowclosed')) return 'The 24-hour window to start the loan has closed. Cancel and create a new deal.'
   if (msg.includes('activeofferexists')) return 'You already have an active offer on this order. Cancel it first.'
-  if (msg.includes('principaltoolow')) return 'The minimum amount is 100 USDC.'
+  if (msg.includes('principaltoolow')) return 'The minimum amount is 1 USDC.'
   if (msg.includes('offerexpired')) return 'This offer expired (offers last 7 days). Ask for a new one.'
   if (msg.includes('proposerrejected')) return 'The creator of this order declined your offers.'
   if (msg.includes('liquidationspaused')) return 'Liquidations are paused for a short time by the protocol. Try again later.'

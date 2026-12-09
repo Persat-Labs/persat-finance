@@ -28,7 +28,7 @@ const SCAN_PAGE = 100n
 const CARD_PAGE = 24
 const DETAIL_BATCH = 100
 const MULTICALL3 = '0xcA11bde05977b3631167028862bE2a173976CA11' as const
-const MIN_PRINCIPAL = 100_000_000n
+const MIN_PRINCIPAL = 1_000_000n
 
 type RoleFilter = 'all' | 'borrow' | 'lend'
 type SortKey = 'newest' | 'rate_asc' | 'rate_desc' | 'amount_desc' | 'amount_asc'
@@ -139,7 +139,7 @@ function CounterOfferModal({ order, onClose, onSubmitted }: { order: OpenOrder; 
         </p>
         <div className="grid grid-cols-2 gap-x-3 gap-y-4 mb-4">
           <div className="col-span-2 sm:col-span-1">
-            <Input label="Amount" suffix="USDC" placeholder="1000" value={form.principal} onChange={set('principal')} type="number" min="100" inputMode="decimal" error={form.principal && principalRaw < MIN_PRINCIPAL ? 'Minimum 100 USDC.' : undefined} />
+            <Input label="Amount" suffix="USDC" placeholder="1000" value={form.principal} onChange={set('principal')} type="number" min="1" inputMode="decimal" error={form.principal && principalRaw < MIN_PRINCIPAL ? 'Minimum 1 USDC.' : undefined} />
           </div>
           <div className="col-span-2 sm:col-span-1">
             <Input label="Collateral" suffix="cirBTC" placeholder="0.03" value={form.collateral} onChange={set('collateral')} type="number" min="0" inputMode="decimal" />

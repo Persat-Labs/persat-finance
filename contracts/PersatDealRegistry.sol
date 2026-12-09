@@ -92,7 +92,7 @@ contract PersatDealRegistry is Ownable2Step, Pausable, ReentrancyGuard {
     address public immutable cirBtc;
     uint256 public constant MAX_COUNTER_OFFERS = 50;
     uint8 public constant MAX_DURATION_MONTHS = 24;
-    uint256 public constant MIN_PRINCIPAL = 100e6;
+    uint256 public constant MIN_PRINCIPAL = 1e6;
     uint256 public constant OFFER_TTL = 7 days;
     uint256 public constant PROPOSAL_TTL = 30 days;
     uint256 public constant ACTIVATION_WINDOW = 24 hours;
